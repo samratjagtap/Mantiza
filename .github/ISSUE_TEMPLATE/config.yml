@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help with setup
+    url: https://github.com/samratjagtap/Mantiza/discussions/categories/q-a
+    about: Ask in Discussions. Issues are for bugs and planned work.
+  - name: Security problem
+    url: https://github.com/samratjagtap/Mantiza/security/advisories/new
+    about: Report it privately. Never open a public issue for a security problem.

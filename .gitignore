@@ -1,0 +1,17 @@
+# Keys and generated secrets: never commit (keys live in ~/.mantiza/keys.env)
+keys.env
+debug-token
+Secrets.swift
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Big downloads that don't belong here
+*.xip

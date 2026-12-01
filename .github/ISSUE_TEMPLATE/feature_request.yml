@@ -1,0 +1,27 @@
+name: Feature request
+description: Something Mantiza should do. For open-ended ideas, start in Discussions → Ideas.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to get done?
+      description: The task in your own words, as you would ask Mantiza.
+      placeholder: '"Every evening, tell me which of my reminders are still open."'
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What happens today?
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Mantiza do it?
+      description: Optional. Siri, an iOS feature, or the screen? Anything that would need private APIs can't be accepted.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: I'd like to work on this

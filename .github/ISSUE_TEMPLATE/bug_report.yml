@@ -1,0 +1,70 @@
+name: Bug report
+description: Mantiza did the wrong thing, crashed, or a build or setup step failed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste API keys**, and check screenshots for private chats, names or numbers before attaching them.
+        Security problems go [privately](https://github.com/samratjagtap/Mantiza/security/advisories/new), not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A task (the agent did the wrong thing)
+        - The app (screens, widget, notifications, Live Activity)
+        - The StickS3 or its firmware
+        - Building or installing
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: For a task, give the exact request you made.
+      placeholder: 'I asked "Set a timer for 5 minutes". Mantiza opened Clock, then tapped Stopwatch and said it was done.'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: iphone
+    attributes:
+      label: iPhone model and iOS version
+      placeholder: iPhone 14 Plus, iOS 27.2.1
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Mantiza commit
+      description: "Run `git rev-parse --short HEAD` in the clone you built from."
+      placeholder: 1a2b3c4
+    validations:
+      required: true
+  - type: checkboxes
+    id: setup
+    attributes:
+      label: Checks
+      options:
+        - label: I checked the 🔴 Required rows in docs/iphone-setup.md
+        - label: I removed private information from anything attached
+          required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Logs, report or screen recording
+      description: The task's steps from the chat, a debug-inbox report, or a short screen recording help most.

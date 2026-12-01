@@ -1,0 +1,4 @@
+# Store text with LF line endings, so scripts run in WSL, on macOS and in CI.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
