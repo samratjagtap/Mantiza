@@ -39,7 +39,7 @@ No jailbreak, no private APIs, no Mac required.
 | **Straight through iOS** | Calls, WhatsApp and SMS, email, directions, calendar, reminders, flashlight, brightness |
 | **Anything on screen** | Opens the app, reads the screen, taps, types, scrolls and swipes until the job is done |
 | **Learns** | A task that worked is replayed next time without the AI: faster and free |
-| **Asks first** | Before sending, posting, deleting or paying. Banking and password apps are off-limits |
+| **Asks first** | Before paying, ordering, deleting or posting. Banking and password apps are off-limits |
 | **Payments stay yours** | It fills the cart, then hands over at the pay button: you pay with your own PIN or Face ID |
 | **Ways in** | Chat, voice, widget, Live Activity with Stop, schedules ("every morning at 8…") |
 

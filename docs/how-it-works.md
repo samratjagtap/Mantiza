@@ -51,9 +51,10 @@ without the AI, and falls back to the AI if the screen looks different.
 
 ## Safety
 
-- **Asks first.** Before anything that can't be undone (send, post, delete, pay), Mantiza asks. The
-  question shows as a notification (long-press it for Approve / Decline) and in the Task tab. No
-  answer within the time limit counts as "no".
+- **Asks first.** Before paying, buying, ordering, moving money, deleting or posting publicly,
+  Mantiza asks. The question shows as a notification (long-press it for Approve / Decline) and in
+  the Task tab. No answer within the time limit counts as "no". A message or call you asked for
+  goes without a second question: you already said what to send.
 - **Blocked apps.** Mantiza never opens or works in banking, payment, password and authenticator
   apps. The check runs before a task and every time an app opens, so no plan or AI answer can get
   around it. The list is in the Device tab.
