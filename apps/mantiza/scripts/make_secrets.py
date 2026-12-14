@@ -7,7 +7,7 @@ Also sets the debug inbox (tools/debug-inbox): development builds send a report 
 this PC over Wi-Fi. In keys.env, DEBUG_INBOX=off turns that off and DEBUG_INBOX=http://host:port
 sets the address; when it is empty, this PC's Wi-Fi/LAN address on port 8765 is used.
 
-Run from apps/mantiza (Windows or WSL):  python3 scripts/make_secrets.py
+Run from apps/mantiza (WSL or macOS):  python3 scripts/make_secrets.py
 """
 import os
 import re
@@ -50,8 +50,23 @@ def swift(name):
     return '"' + v + '"'
 
 
+def mac_address():
+    """On a Mac: the IPv4 address of the interface with the default route (Wi-Fi or LAN), or ""."""
+    try:
+        route = subprocess.run(["route", "-n", "get", "default"], capture_output=True, text=True,
+                               timeout=10).stdout
+        m = re.search(r"interface:\s*(\S+)", route)
+        ip = subprocess.run(["ipconfig", "getifaddr", m.group(1)], capture_output=True, text=True,
+                            timeout=10).stdout.strip() if m else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return ip if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", ip) else ""
+
+
 def pc_address():
     """This PC's IPv4 address on the network that has the default route (Wi-Fi or LAN)."""
+    if sys.platform == "darwin":
+        return mac_address()
     ps = ("(Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -ne $null -and "
           "$_.NetAdapter.Status -eq 'Up' } | Select-Object -First 1).IPv4Address.IPAddress")
     for exe in ("powershell.exe", "powershell"):

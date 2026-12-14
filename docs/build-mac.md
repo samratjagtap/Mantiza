@@ -4,8 +4,8 @@ Mantiza is a Swift package built with [xtool](https://github.com/xtool-org/xtool
 Xcode project), so the Mac uses the same build as Windows. Xcode is still needed for its iPhone SDK.
 
 > [!NOTE]
-> The Mac route follows xtool's macOS guide but hasn't been tested on a Mac by the maintainer yet.
-> If something here is wrong, please [open an issue](https://github.com/samratjagtap/Mantiza/issues/new/choose).
+> Tested on an Apple-silicon Mac with Xcode 27.2, xtool 1.24.0 and an iPhone 13 on iOS 27.2. If
+> something here is wrong, please [open an issue](https://github.com/samratjagtap/Mantiza/issues/new/choose).
 
 ## What you need
 
@@ -23,6 +23,10 @@ Xcode project), so the Mac uses the same build as Windows. Xcode is still needed
    xcrun -sdk iphoneos -show-sdk-path    # ends in iPhoneOS27.x.sdk
    swift --version
    ```
+3. If `xcode-select -p` prints `/Library/Developer/CommandLineTools`, the Command Line Tools'
+   `swift` is used, and a plain `xtool dev build` stops with `Unknown option '--swift-sdk'`.
+   `scripts/build.sh` switches to Xcode for you. To fix it for every command, run
+   `sudo xcode-select -s /Applications/Xcode.app`.
 
 ## 2. xtool
 
@@ -30,6 +34,12 @@ Xcode project), so the Mac uses the same build as Windows. Xcode is still needed
 brew install xtool-org/tap/xtool        # or download xtool.app from its GitHub releases
 xtool setup                             # signs in with your Apple Account
 ```
+
+- Run `xtool setup` in a Terminal window. It asks questions, so it fails with `Operation
+  unsupported` where it can't ask, for example from an editor's or an AI agent's command box.
+- With a free Apple Account, pick **1: Password**. **0: API Key** needs the paid Developer Program.
+- `HTTP 503` from `gsa.apple.com` means Apple's sign-in server is busy or has paused sign-ins
+  after several tries close together. Your password wasn't refused: wait and try again later.
 
 ## 3. Get the code
 
@@ -43,9 +53,9 @@ git clone https://github.com/samratjagtap/Mantiza.git
 See [Getting started → API keys](getting-started.md#3-api-keys): create `~/.mantiza/keys.env` from
 [`keys.env.example`](../apps/mantiza/keys.env.example).
 
-On a Mac, `make_secrets.py` can't look up your Mac's network address, so task reports to the
-[debug inbox](../tools/debug-inbox/README.md) stay off unless you set
-`DEBUG_INBOX=http://<your Mac's IP>:8765` in `keys.env`.
+`make_secrets.py` sends task reports to the [debug inbox](../tools/debug-inbox/README.md) at your
+Mac's Wi-Fi or LAN address on port 8765. Set `DEBUG_INBOX=off` in `keys.env` to turn that off, or
+`DEBUG_INBOX=http://host:port` for another address.
 
 ## 5. Build and install
 
