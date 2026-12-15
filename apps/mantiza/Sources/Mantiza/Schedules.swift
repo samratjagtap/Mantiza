@@ -34,6 +34,8 @@ final class Schedules: ObservableObject {
     private let category = "MANTIZA_SCHEDULE"
     private var onRun: ((String) -> Void)?
     private var started = false
+    /// The sync that is running, so the next one waits for it (see `sync`).
+    private var syncing: Task<Void, Never>?
 
     init() {
         if let data = UserDefaults.standard.data(forKey: store),
@@ -100,11 +102,17 @@ final class Schedules: ObservableObject {
 
     /// Puts iOS's pending reminders in line with the list: one repeating reminder per day (or one
     /// daily) for each schedule that is on and runs as a reminder.
+    ///
+    /// Syncs run one after another, each with the list as it is when it starts. Every change starts
+    /// a sync, and two at once interleave at their awaits: an older one could add back a reminder
+    /// that a newer one had just removed, so a deleted or switched-off schedule kept reminding.
     func sync() {
         let center = UNUserNotificationCenter.current()
-        let list = all
         let category = self.category
-        Task {
+        let previous = syncing
+        syncing = Task {
+            await previous?.value
+            let list = all
             let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("schedule.") }
             center.removePendingNotificationRequests(withIdentifiers: pending)
             if list.contains(where: { $0.on && !$0.handsFree }) {

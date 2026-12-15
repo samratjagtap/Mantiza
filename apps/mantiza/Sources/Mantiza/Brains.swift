@@ -95,6 +95,11 @@ private func postJSON(_ url: URL, headers: [String: String], body: [String: Any]
             break
         } catch where isNetworkHiccup(error) && attempt < attempts {
             try? await Task.sleep(for: .milliseconds(300))
+        } catch {
+            // The last try failed (or the error isn't worth a retry): count it as a failed call, like
+            // the case below, or a connection that keeps dropping never counts as weak internet.
+            if stepCall && isNetworkHiccup(error) { Net.record(10) }
+            throw error
         }
     }
     guard let (data, response, second) = result else {
