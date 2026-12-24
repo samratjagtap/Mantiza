@@ -47,6 +47,7 @@ final class DeviceLink: NSObject, ObservableObject {
     private var waiting: [Waiting] = []
     private var nextID = 0
     private var lateReplies = 0  // replies still owed to commands that timed out
+    private var scanLimit: Task<Void, Never>?
 
     override init() {
         super.init()
@@ -79,9 +80,21 @@ final class DeviceLink: NSObject, ObservableObject {
         }
         status = "Looking for the device…"
         central.scanForPeripherals(withServices: nil, options: nil)
+        // The scan looks at every Bluetooth device nearby, so don't leave it running when the
+        // StickS3 is off or out of range: it costs battery and the status would say "Looking…"
+        // forever. Connect (or the next task) starts a new scan.
+        scanLimit?.cancel()
+        scanLimit = Task {
+            try? await Task.sleep(for: .seconds(30))
+            guard !Task.isCancelled, central.isScanning else { return }
+            central.stopScan()
+            status = "Device not found. Turn the StickS3 on, then tap Connect."
+            note("No device found in 30 s: stopped looking")
+        }
     }
 
     private func use(_ d: CBPeripheral) {
+        scanLimit?.cancel()
         central.stopScan()
         device = d
         d.delegate = self
